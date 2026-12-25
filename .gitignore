@@ -1,0 +1,25 @@
+cat > .gitignore <<'EOF'
+# Local Windows installation directories
+/eksctl/
+/windows-amd64/
+
+# Installation packages and executables
+*.zip
+*.exe
+
+# AWS credentials and Kubernetes configuration
+.aws/
+.kube/
+kubeconfig
+*.kubeconfig
+credentials
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+*.tmp
+EOF
