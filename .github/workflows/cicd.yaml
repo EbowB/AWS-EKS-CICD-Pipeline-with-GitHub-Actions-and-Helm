@@ -1,4 +1,4 @@
-name: EKS Microservice CI
+name: EKS Microservice CI/CD
 
 on:
   push:
@@ -32,3 +32,52 @@ jobs:
       run: |
         helm template my-microservice ./my-microservice \
           --namespace default
+
+  deploy:
+    name: Deploy to AWS EKS
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: arn:aws:iam::569664407074:role/GitHubActions-EKS-Deploy
+        aws-region: us-east-2
+
+    - name: Verify AWS identity
+      run: aws sts get-caller-identity
+
+    - name: Configure Kubernetes access
+      run: |
+        aws eks update-kubeconfig \
+          --region us-east-2 \
+          --name enterprise-cluster
+
+    - name: Install Helm
+      uses: azure/setup-helm@v4
+
+    - name: Deploy application
+      run: |
+        helm upgrade my-microservice ./my-microservice \
+          --namespace default \
+          --reuse-values \
+          --wait \
+          --atomic \
+          --timeout 10m
+
+    - name: Verify deployment
+      run: |
+        kubectl rollout status deployment/my-microservice \
+          -n default \
+          --timeout=5m
+
+        kubectl get pods,svc -n default
