@@ -1,0 +1,34 @@
+name: EKS Microservice CI
+
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+  workflow_dispatch:
+
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Helm Chart
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Helm
+      uses: azure/setup-helm@v4
+
+    - name: Lint Helm chart
+      run: helm lint ./my-microservice
+
+    - name: Validate Kubernetes manifests
+      run: |
+        helm template my-microservice ./my-microservice \
+          --namespace default
