@@ -4,24 +4,28 @@ metadata:
   name: github-actions-deployer
   namespace: default
 rules:
-  # Manage resources maintained by the Helm chart
-  - apiGroups: ["apps"]
-    resources: ["deployments"]
-    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+# Manage resources maintained by the Helm chart
+- apiGroups: [ "apps" ]
+  resources: [ "deployments" ]
+  verbs: [ "get", "list", "watch", "create", "update", "patch", "delete" ]
 
-  - apiGroups: [""]
-    resources: ["services", "serviceaccounts"]
-    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: [ "" ]
+  resources: [ "services", "serviceaccounts" ]
+  verbs: [ "get", "list", "watch", "create", "update", "patch", "delete" ]
 
-  # Helm stores release information in Kubernetes Secrets
-  - apiGroups: [""]
-    resources: ["secrets"]
-    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: [ "apps" ]
+  resources: [ "replicasets" ]
+  verbs: [ "get", "list", "watch" ]
 
-  # Allow deployment verification to inspect Pods
-  - apiGroups: [""]
-    resources: ["pods"]
-    verbs: ["get", "list", "watch"]
+# Helm stores release information in Kubernetes Secrets
+- apiGroups: [ "" ]
+  resources: [ "secrets" ]
+  verbs: [ "get", "list", "watch", "create", "update", "patch", "delete" ]
+
+# Allow deployment verification to inspect Pods
+- apiGroups: [ "" ]
+  resources: [ "pods" ]
+  verbs: [ "get", "list", "watch" ]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -29,9 +33,9 @@ metadata:
   name: github-actions-deployer
   namespace: default
 subjects:
-  - kind: Group
-    name: github-deployers
-    apiGroup: rbac.authorization.k8s.io
+- kind: Group
+  name: github-deployers
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
   name: github-actions-deployer
