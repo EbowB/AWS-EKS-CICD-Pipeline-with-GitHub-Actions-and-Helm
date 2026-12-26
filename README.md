@@ -11,6 +11,7 @@ GitHub Actions authenticates to AWS through OpenID Connect (OIDC), assumes a ded
 The deployment process uses Helm to manage application resources and verify rollout readiness.
 
 ## Architecture
+https://github.com/EbowB/aws-eks-microservice-cicd/blob/main/docs/architecture.html
 
 ### Deployment flow
 
