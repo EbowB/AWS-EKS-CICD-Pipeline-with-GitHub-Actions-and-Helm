@@ -98,6 +98,22 @@ jobs:
 
         kubectl get replicasets -n default
 
+    - name: Diagnose Kubernetes authorization
+      run: |
+        echo "=== AWS Identity ==="
+        aws sts get-caller-identity
+
+        echo "=== Kubernetes Identity ==="
+        kubectl auth whoami
+
+        echo "=== ReplicaSet Permissions ==="
+        kubectl auth can-i list replicasets.apps -n default
+        kubectl auth can-i get replicasets.apps -n default
+        kubectl auth can-i watch replicasets.apps -n default
+
+        echo "=== ReplicaSet Access ==="
+        kubectl get replicasets.apps -n default
+
     - name: Deploy application
       run: |
         helm upgrade my-microservice ./my-microservice \
