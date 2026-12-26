@@ -75,6 +75,19 @@ jobs:
     - name: Verify Helm version
       run: helm version
 
+    - name: Verify Kubernetes access
+      run: |
+        echo "Checking deployment permissions..."
+        kubectl auth can-i get deployments -n default
+        kubectl auth can-i patch deployments -n default
+
+        echo "Checking Helm secret permissions..."
+        kubectl auth can-i get secrets -n default
+        kubectl auth can-i create secrets -n default
+
+        echo "Checking cluster connectivity..."
+        kubectl get deployments -n default
+
     - name: Deploy application
       run: |
         helm upgrade my-microservice ./my-microservice \
