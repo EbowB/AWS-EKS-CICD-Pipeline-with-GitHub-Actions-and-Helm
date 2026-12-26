@@ -87,6 +87,7 @@ Security is integrated into the deployment pipeline through federated identity a
 - Eliminates the need for long-lived AWS access keys in GitHub Actions secrets.
 - Uses a trust policy to restrict which GitHub repository and branch can assume the IAM role.
 <img width="649" height="355" alt="image" src="https://github.com/user-attachments/assets/869ffd84-9356-4d8d-94f4-beb49bddb811" />
+<img width="694" height="361" alt="image" src="https://github.com/user-attachments/assets/f13202bb-72bd-457a-a162-415c709ccb48" />
 
 
 **AWS IAM**
