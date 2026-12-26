@@ -31,6 +31,11 @@ The deployment process uses Helm to manage application resources and verify roll
 **Client → AWS Load Balancer → Kubernetes Service → Application Pods**
 
 The Kubernetes Service of type `LoadBalancer` exposes the application through an AWS-managed load balancer.
+<img width="1249" height="969" alt="image" src="https://github.com/user-attachments/assets/6124ab04-c3d8-4469-b5d9-29948de9d9ee" />
+
+<img width="1170" height="817" alt="image" src="https://github.com/user-attachments/assets/330d9bf2-e060-415b-a949-b8af012ce92b" />
+<img width="1213" height="967" alt="image" src="https://github.com/user-attachments/assets/a14fd370-97c8-4f7b-9ee8-83d677a63e52" />
+
 
 ## Technology Stack
 
@@ -58,6 +63,8 @@ The GitHub Actions workflow consists of two jobs.
 - Installs Helm.
 - Runs `helm lint` against the application chart.
 - Validates rendered Kubernetes manifests using `helm template`.
+<img width="1903" height="979" alt="image" src="https://github.com/user-attachments/assets/b989fb66-64b0-49cf-b96d-c2cb0f2a90a9" />
+
 
 ### 2. Deploy to AWS EKS
 
@@ -71,6 +78,7 @@ Runs after successful validation on pushes to the `main` branch.
 - Verifies the Kubernetes rollout and retrieves workload information.
 
 Pull requests trigger validation without deploying to the cluster.
+<img width="1903" height="991" alt="image" src="https://github.com/user-attachments/assets/471c8ce7-1ca4-45fd-92b5-21c3e807c257" />
 
 ## Security Implementation
 
@@ -79,6 +87,8 @@ Security is integrated into the deployment pipeline through federated identity a
 **GitHub OIDC**
 - Eliminates the need for long-lived AWS access keys in GitHub Actions secrets.
 - Uses a trust policy to restrict which GitHub repository and branch can assume the IAM role.
+<img width="649" height="355" alt="image" src="https://github.com/user-attachments/assets/869ffd84-9356-4d8d-94f4-beb49bddb811" />
+
 
 **AWS IAM**
 - Uses a dedicated deployment role: `GitHubActions-EKS-Deploy`.
@@ -165,6 +175,7 @@ Validate the Helm chart:
 ```bash
 helm lint ./my-microservice
 ```
+<img width="1195" height="699" alt="image" src="https://github.com/user-attachments/assets/c58de185-8165-4695-a102-788f8b1c2b86" />
 
 Render Kubernetes manifests:
 
@@ -209,6 +220,7 @@ echo "http://$SERVICE_IP:80"
 ## Project Outcomes
 
 Successfully implemented an automated deployment pipeline integrating GitHub Actions with Amazon EKS.
+<img width="1911" height="961" alt="image" src="https://github.com/user-attachments/assets/fe5e1c0e-22f7-4468-bf88-d35d03306acc" />
 
 Key practical experience gained:
 
@@ -238,6 +250,12 @@ Microservice/
 ├── .gitignore
 └── README.md
 ```
+
+Tearing down infrastructure post deployment
+<img width="736" height="186" alt="image" src="https://github.com/user-attachments/assets/35a5a3f5-b65f-4071-9d80-0f34ae82ad10" />
+
+<img width="1363" height="762" alt="image" src="https://github.com/user-attachments/assets/7930f92a-2505-4b51-aa54-62f65087de60" />
+
 
 ## Project Repository
 
