@@ -58,8 +58,7 @@ The GitHub Actions workflow consists of two jobs.
 - Installs Helm.
 - Runs `helm lint` against the application chart.
 - Validates rendered Kubernetes manifests using `helm template`.
-<img width="1111" height="951" alt="image" src="https://github.com/user-attachments/assets/35d6994c-59e4-412c-97b4-8bff9fdef010" />
-  
+
 <img width="1903" height="979" alt="image" src="https://github.com/user-attachments/assets/b989fb66-64b0-49cf-b96d-c2cb0f2a90a9" />
 
 
