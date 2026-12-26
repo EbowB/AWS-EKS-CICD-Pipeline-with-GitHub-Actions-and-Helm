@@ -1,4 +1,4 @@
-# AWS EKS Microservice CI/CD Deployment
+# AWS Kubernetes CI/CD Pipeline with GitHub Actions and Helm
 
 **GitHub Actions | AWS EKS | IAM OIDC | Kubernetes RBAC | Helm**
 
