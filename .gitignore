@@ -23,3 +23,5 @@ credentials
 *.log
 *.tmp
 EOFhelm-revision-5-backup.yaml
+helm-revision-9-backup.yaml
+helm-revision-5-backup.yaml
