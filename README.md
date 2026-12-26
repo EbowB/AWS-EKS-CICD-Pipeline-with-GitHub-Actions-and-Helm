@@ -11,26 +11,8 @@ GitHub Actions authenticates to AWS through OpenID Connect (OIDC), assumes a ded
 The deployment process uses Helm to manage application resources and verify rollout readiness.
 
 ## Architecture
-[Open the interactive architecture diagram](https://ebowb.github.io/aws-eks-microservice-cicd/architecture.html)
+<img width="610" height="431" alt="image" src="https://github.com/user-attachments/assets/a0f473ef-371a-4f0f-a865-3090f5f706cb" />
 
-```mermaid
-flowchart TD
-    D[Developer] --> G[GitHub repository]
-    G --> V[GitHub Actions: Helm lint and manifest rendering]
-    V -->|Pull request| P[Validation only]
-    V -->|Push to main and validation passes| O[GitHub OIDC → AWS STS]
-    O --> I[GitHubActions-EKS-Deploy IAM role]
-    I --> E[EKS access entry → github-deployers]
-    E --> R[Kubernetes RBAC in the default namespace]
-    R --> H[Helm upgrade or install]
-    H --> K[Deployment → ReplicaSet → WordPress pods]
-
-    subgraph Traffic [Application traffic]
-        C[Client] --> L[AWS load balancer]
-        L --> S[Kubernetes LoadBalancer Service]
-        S --> W[WordPress pods]
-    end
-```
 
 ### Deployment flow
 
