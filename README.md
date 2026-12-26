@@ -11,7 +11,8 @@ GitHub Actions authenticates to AWS through OpenID Connect (OIDC), assumes a ded
 The deployment process uses Helm to manage application resources and verify rollout readiness.
 
 ## Architecture
-<img width="610" height="431" alt="image" src="https://github.com/user-attachments/assets/a0f473ef-371a-4f0f-a865-3090f5f706cb" />
+<img width="599" height="428" alt="image" src="https://github.com/user-attachments/assets/611e069d-d6a0-4708-8fbc-3aacff9b8be2" />
+
 
 
 ### Deployment flow
