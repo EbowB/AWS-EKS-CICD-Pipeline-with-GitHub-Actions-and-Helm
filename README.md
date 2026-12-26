@@ -31,11 +31,6 @@ The deployment process uses Helm to manage application resources and verify roll
 **Client → AWS Load Balancer → Kubernetes Service → Application Pods**
 
 The Kubernetes Service of type `LoadBalancer` exposes the application through an AWS-managed load balancer.
-<img width="1249" height="969" alt="image" src="https://github.com/user-attachments/assets/6124ab04-c3d8-4469-b5d9-29948de9d9ee" />
-
-<img width="1170" height="817" alt="image" src="https://github.com/user-attachments/assets/330d9bf2-e060-415b-a949-b8af012ce92b" />
-<img width="1213" height="967" alt="image" src="https://github.com/user-attachments/assets/a14fd370-97c8-4f7b-9ee8-83d677a63e52" />
-
 
 ## Technology Stack
 
@@ -63,6 +58,8 @@ The GitHub Actions workflow consists of two jobs.
 - Installs Helm.
 - Runs `helm lint` against the application chart.
 - Validates rendered Kubernetes manifests using `helm template`.
+<img width="1111" height="951" alt="image" src="https://github.com/user-attachments/assets/35d6994c-59e4-412c-97b4-8bff9fdef010" />
+  
 <img width="1903" height="979" alt="image" src="https://github.com/user-attachments/assets/b989fb66-64b0-49cf-b96d-c2cb0f2a90a9" />
 
 
@@ -79,6 +76,9 @@ Runs after successful validation on pushes to the `main` branch.
 
 Pull requests trigger validation without deploying to the cluster.
 <img width="1903" height="991" alt="image" src="https://github.com/user-attachments/assets/471c8ce7-1ca4-45fd-92b5-21c3e807c257" />
+<img width="1908" height="624" alt="image" src="https://github.com/user-attachments/assets/c3d0bb94-2c2c-43b1-9f00-dd40d3c9b39e" />
+<img width="1896" height="735" alt="image" src="https://github.com/user-attachments/assets/bdf56cad-12e6-4263-9ffd-ffb8f200b0b8" />
+
 
 ## Security Implementation
 
@@ -221,8 +221,15 @@ echo "http://$SERVICE_IP:80"
 
 Successfully implemented an automated deployment pipeline integrating GitHub Actions with Amazon EKS.
 <img width="1911" height="961" alt="image" src="https://github.com/user-attachments/assets/fe5e1c0e-22f7-4468-bf88-d35d03306acc" />
+<img width="1170" height="817" alt="image" src="https://github.com/user-attachments/assets/6edee3e8-f2b8-43c7-b232-d5aeb86dc9fe" />
 
-Key practical experience gained:
+
+## Tearing down infrastructure post deployment
+<img width="736" height="186" alt="image" src="https://github.com/user-attachments/assets/35a5a3f5-b65f-4071-9d80-0f34ae82ad10" />
+
+<img width="1363" height="762" alt="image" src="https://github.com/user-attachments/assets/7930f92a-2505-4b51-aa54-62f65087de60" />
+
+## Key practical experience gained:
 
 - Building CI/CD workflows for Kubernetes applications.
 - Implementing GitHub OIDC federation with AWS IAM.
@@ -251,10 +258,6 @@ Microservice/
 └── README.md
 ```
 
-Tearing down infrastructure post deployment
-<img width="736" height="186" alt="image" src="https://github.com/user-attachments/assets/35a5a3f5-b65f-4071-9d80-0f34ae82ad10" />
-
-<img width="1363" height="762" alt="image" src="https://github.com/user-attachments/assets/7930f92a-2505-4b51-aa54-62f65087de60" />
 
 
 ## Project Repository
