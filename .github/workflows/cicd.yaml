@@ -88,6 +88,16 @@ jobs:
         echo "Checking cluster connectivity..."
         kubectl get deployments -n default
 
+    - name: Verify ReplicaSet permissions
+      run: |
+        aws sts get-caller-identity
+
+        kubectl auth can-i list replicasets -n default
+        kubectl auth can-i get replicasets -n default
+        kubectl auth can-i watch replicasets -n default
+
+        kubectl get replicasets -n default
+
     - name: Deploy application
       run: |
         helm upgrade my-microservice ./my-microservice \
