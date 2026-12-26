@@ -93,7 +93,7 @@ jobs:
           --namespace default \
           --reuse-values \
           --wait \
-          --atomic \
+          --rollback-on-failure\
           --timeout 10m
 
     - name: Verify deployment
